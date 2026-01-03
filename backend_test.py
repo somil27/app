@@ -98,11 +98,7 @@ class IntentGuardAPITester:
 
     def test_drone_dispatch(self):
         """Test drone dispatch endpoint"""
-        test_data = {
-            "location": "Test Location KM 100",
-            "alert_id": "test-alert-123"
-        }
-        return self.run_test("Drone Dispatch", "POST", "drone/dispatch", 200, test_data)
+        return self.run_test("Drone Dispatch", "POST", "drone/dispatch?location=Test Location KM 100&alert_id=test-alert-123", 200)
 
     def test_create_alert(self):
         """Test creating a new alert"""
